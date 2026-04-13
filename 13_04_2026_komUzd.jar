@@ -1,0 +1,146 @@
+public static void main(String[] args) {
+		int action = 0;
+		do {
+			System.out.println("Izvēlies darbību:");
+			System.out.println("1. Izveidot jaunu piezīmi");
+			System.out.println("2. Apskatīt visas piezīmes");
+			System.out.println("3. Iziet no programmas");
+			
+			System.out.print("Ievadiet darbību: ");
+			action = input.nextInt();
+
+			switch (action) {
+			case 1:
+				addPiez();
+				break;
+			case 2:
+				printPiez();
+				break;
+			case 3:
+				action = 0;
+
+				
+		} while (action != 0);
+
+	}
+	public static void addSong() {
+		System.out.print("Ievadiet dziesmas nosaukumu: ");
+		String nosaukums = input.next() + input.nextLine();
+		
+		System.out.print("Ievadiet dziesmas ilgumu: ");
+		int durationC1 = input.nextInt();
+		
+		System.out.print("Ievadiet dziesmas izpildītāja nosaukumu: ");
+		String nosaukums_artist = input.next() + input.nextLine();
+		
+		System.out.print("Ievadiet dziesmas albuma nosaukumu: ");
+		String nosaukums_album = input.next() + input.nextLine();
+		
+		System.out.println("Izvēlaties Žanru:");
+		System.out.println("1 - POP");
+		System.out.println("2 - ROCK");
+		System.out.println("3 - JAZZ");
+		System.out.println("4 - HP_HOP");
+		System.out.println("5 - CLASSICAL");
+		Genre generic = null;
+		int choice = input.nextInt();
+		if (choice == 1) {
+			generic = Genre.POP;
+		} else if (choice == 2) {
+			generic = Genre.ROCK;
+		} else if (choice == 3) {
+			generic = Genre.JAZZ;
+		} else if (choice == 4) {
+			generic = Genre.HP_HOP;
+		} else if (choice == 5) {
+			generic = Genre.CLASSICAL;
+		} else {
+			System.out.println("Nepareizs cipars!");
+		}
+
+		songs.add(new Song(nosaukums, durationC1, generic, nosaukums_artist, nosaukums_album));
+		
+		System.out.println("Dziesma pievienota!");
+	}
+	
+	public static void addPlaylist() {
+		System.out.println("Ievadiet atskaņošanas saraksta nosaukumu: ");
+		String nosaukums = input.next() + input.nextLine();
+
+		playlists.add(new Playlist(nosaukums));
+		
+		System.out.println("Atskaņošanas saraksts pievienots!");
+	}
+	
+	public static void removeSong() {
+		printSongs();
+		System.out.println("Izvēlaties dziesmu: ");
+		int index = input.nextInt() - 1;
+
+		songs.remove(index);
+
+		printSongs();
+		
+		System.out.println("Dziesma tika dzēsta!");
+	}
+	
+	public static void editSong() {
+		printSongs();
+		System.out.println("Izvēlaties dziesmu:");
+		int index = input.nextInt() - 1;
+
+		System.out.println("Ievadiet jauno dziesmas nosaukumu");
+		String nosaukums = input.next() + input.nextLine();
+
+		songs.get(index).setTitle(nosaukums);
+		
+		System.out.println("Dziesma tika rediģēta!");
+	}
+	
+	public static void removePlaylist() {
+		printPlaylists();
+		System.out.println("Izvēlaties atskaņošanas sarakstu: ");
+		int index = input.nextInt() - 1;
+
+		playlists.remove(index);
+
+		printPlaylists();
+		
+		System.out.println("Atskaņošanas saraksts tika dzēsts!");
+	}
+	
+	public static void addArtist() {
+		System.out.println("Ievadiet izpildītāja nosaukumu: ");
+		String nosaukums = input.next() + input.nextLine();
+
+		artists.add(new Artist(nosaukums));
+		
+		System.out.println("Izpildītājs pievienots!");
+	}
+	
+	public static void printSongs() {
+		System.out.println("===Dziesmas===");
+		for (int i = 0; i < songs.size(); i++) {
+			System.out.println((i + 1) + ". " + songs.get(i).getTitle());
+		}
+	}
+	
+	public static void printPlaylists() {
+		System.out.println("===Atskaņošanas saraksti (playlisti)===");
+		for (int i = 0; i < playlists.size(); i++) {
+			System.out.println((i + 1) + ". " + playlists.get(i).getName());
+		}
+	}
+	
+	public static void printArtists() {
+		System.out.println("===Izpildītāji===");
+		for (int i = 0; i < artists.size(); i++) {
+			System.out.println((i + 1) + ". " + artists.get(i).getName());
+		}
+	}
+		
+	public static void playSong() {
+		for(Song song : songs) {
+			song.play();
+		}
+	}
